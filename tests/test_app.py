@@ -252,3 +252,21 @@ def test_phone_is_not_sent_back_to_ai(store, model):
     web = create_app(store, Reader()).test_client()
     chat(web, "Arjun Rao", "555 0199", "hello")
     assert "5550199" not in model["body"]["messages"][0]["content"]
+
+
+@pytest.mark.parametrize("text,kept", [
+    ("mornings suit her, number is five five five 0188", set()),
+    ("any time on Wednesday", {"day"}), ("around ten", {"time"}), ("Monday at 9:00", {"day", "time"}), ("10", {"time"}),
+    ("the 6th, after 2", {"day", "time"}), ("she may be late, I am unsure", {"day"}),
+])
+def test_ai_cannot_invent_a_day_or_time(model, text, kept):
+    model["reply"] = json.dumps({"day": clinic.days()[0].isoformat(), "time": "09:00", "part": "morning"})
+    fields, smart = Reader().read(text, "time", {})
+    assert smart and {k for k in ("day", "time") if k in fields} == kept
+
+
+def test_page_says_basic_mode_when_ai_stops_working(store, model):
+    web = create_app(store, Reader()).test_client()
+    assert web.post("/api/start").json["ai"] is True
+    model["status"] = 401  # for example, an expired key
+    assert chat(web, "Maya Kapoor")["ai"] is False
