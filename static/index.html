@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Clinic booking agent</title><meta name="description" content="Book a clinic visit by chat. A demo by Saksham Shrivastava.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"></head><body><div class="wrap">
+<nav><a href="https://claude.ai/artifact/Dn6pn2VnEQQXmbgpRj5khQ">Saksham <em>Shrivastava</em></a><span class="lab" id="ai"></span></nav>
+<div class="head"><h1>Clinic <em>booking agent</em></h1><p>Book a visit as a patient would. The calendar and messages show what the clinic sees.</p></div>
+<main class="app">
+<section class="pane chat" aria-label="Chat"><div id="log" aria-live="polite"><div id="chips"></div></div><form id="f"><input id="t" maxlength="500" autocomplete="off" aria-label="Your message" placeholder="Type a reply"><button id="go">Send</button></form></section>
+<div class="side"><section class="pane cal"><header><h2 id="doc">Dr. Smith</h2><p class="lab" id="hint"></p></header><div class="scroll"><div class="grid" id="grid"></div></div></section>
+<section class="pane msgs"><h2>Messages <em>to the patient</em></h2><p class="lab" id="none">They appear here once a visit is booked.</p><ul id="out"></ul></section></div>
+</main>
+<p class="note">Demo with made-up patients. Texts and emails are shown here but never sent. Please don't enter real personal or health details. Messages may be read by an AI service, and chats are deleted within about a day of use.</p>
+</div><script src="/static/app.js"></script></body></html>
