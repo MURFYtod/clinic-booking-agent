@@ -224,7 +224,7 @@ class Agent:
                 "busy": sorted((clinic.sample_busy(doctor, day) | set(taken)) - set(mine)),
                 "mine": {"start": mine[0], "length": len(mine), "name": state.get("name", "")} if mine else None,
                 "free": self.store.free(doctor, day, state["length"]) if step in ("time", "insurance") else []})
-        return {"session": sid, "messages": messages, "chips": chips, "step": step, "ai": bool(self.reader.key), "read_by_ai": smart,
+        return {"session": sid, "messages": messages, "chips": chips, "step": step, "ai": self.reader.working, "read_by_ai": smart,
                 "doctor": clinic.DOCTORS[doctor][0], "field": clinic.DOCTORS[doctor][1],
                 "minutes": state.get("length", 0) * 30, "calendar": calendar, "outbox": self._outbox(state)}
 

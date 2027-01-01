@@ -53,7 +53,7 @@ def create_app(store: Store | None = None, reader: Reader | None = None) -> Flas
 
     @app.get("/healthz")
     def health():
-        return jsonify(ok=True, ai=bool(agent.reader.key))
+        return jsonify(ok=True, ai=agent.reader.working)
 
     @app.post("/api/start")
     def start():
